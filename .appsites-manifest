@@ -1,0 +1,13 @@
+# Files owned by xiangyu-sun/appsites (apps/worktreespace). Do not edit.
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/workflows/stale.yml
+404.html
+PRIVACY.md
+README.md
+assets/icon.png
+assets/social-card.jpg
+privacy.html
+style.css
+support.html
