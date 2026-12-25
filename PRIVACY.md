@@ -14,14 +14,14 @@ There are two versions: one from the App Store, and one that you download after 
 
 ### Files and folders
 
-You choose the folders with your repositories, and you can remove them again in Settings.
+You choose the folders with your repositories, and you can remove them again in Settings. In the direct version, an AI agent that you connected can also add a folder. It is told to ask you first.
 
 - **The App Store version** can only read folders that you choose.
 - **The direct version** also looks in the places below without asking you to choose them. macOS may still ask you to allow some of this.
     - Xcode's build data. To find it, the app reads Xcode's setting for the build data folder
     - the folders of Xcode's simulators, and the list of simulators that Xcode's tools give, with their names
     - `~/Library/Caches`, for worktrees that other tools keep there
-    - `~/.claude/projects`, where Claude Code keeps its conversations. The app reads only the names and dates of these files, to tell when a worktree was last used. It never opens the conversations
+    - `~/.claude/projects`, where Claude Code keeps its conversations. The app reads only the names and dates of the files and folders in it, to tell when a worktree was last used and to suggest folders with your repositories. It never opens the conversations
 
 Both versions also ask Git where the other worktrees of your repositories are. The direct version then reads those too, even outside the folders you chose.
 
@@ -31,6 +31,8 @@ In all these places except Claude Code's folder, the app reads:
 - which repository and branch each worktree belongs to, and whether it has uncommitted work. The app runs Git from your Xcode or Command Line Tools for this. Git may read your files to compare them with your last commit
 - when a worktree was last used, from the log that Git keeps for it
 - the small file in which Xcode notes which project a build folder belongs to
+
+While you haven't chosen a folder yet, the direct version suggests some. It works them out from the projects that Xcode built and the folders that Claude Code worked in, and checks whether there is a repository at those locations. It doesn't scan a suggested folder until it is added.
 
 The app doesn't keep the contents of your files or your source code.
 
@@ -59,7 +61,7 @@ Backups you make of your Mac, for example with Time Machine, can include this da
 
 You can let Claude Code, or another agent that supports MCP, use Worktree Space. This is off until you run the setup command from Settings yourself.
 
-A connected agent can ask for your free disk space, the results of the last scan and the cleanup totals. The results include the names and locations of folders, and the names of repositories and branches. The agent can also ask the app to scan again and to delete items.
+A connected agent can ask for your free disk space, the results of the last scan and the cleanup totals. The results include the names and locations of folders, and the names of repositories and branches. The agent can also ask the app to scan again and to delete items. In the direct version, it can add a folder with repositories too. If no folder has been added when it asks for a scan, it gets the locations of the suggested folders, so that it can ask you which one to use. For these suggestions, the app also looks at the folder that the agent works in.
 
 Worktree Space gives these answers only to the agent on your Mac. **The agent may then send them to the company that runs it**, under that company's own privacy policy. For Claude Code, that is [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy). To stop this, remove Worktree Space from the agent's settings.
 
@@ -118,6 +120,7 @@ Worktree Space is a tool for software developers. It isn't directed at children,
 
 If this policy changes, the "Last updated" date above will change and the policy will say what changed. The latest version is always at this URL.
 
+- **December 2026:** added folder suggestions in the direct version, and that a connected agent can add a folder.
 - **December 2026:** added the direct version, orders through Polar, the record of connected agents, and reading Git's log for the last-used date.
 
 ---
