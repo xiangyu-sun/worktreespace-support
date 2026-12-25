@@ -76,7 +76,7 @@ Worktree Space gives these answers only to the agent on your Mac. **The agent ma
 
 ## If you buy the direct version
 
-[Polar](https://polar.sh/legal/privacy-policy) sells the direct version for the developer, and takes the payment on its website. Polar and its payment provider handle your payment details under Polar's own privacy policy. The developer never receives your full card number.
+Polar sells the direct version for the developer, and takes the payment on its website. Polar and its payment provider handle your payment details under Polar's own privacy policy. The developer never receives your full card number.
 
 Polar shows the developer your order: your email address, your name, your billing address or country, a tax number if you gave one, and what you bought and when. The developer uses this only to give you the app and its updates, to help you, to handle refunds and to keep the records that tax law requires. It isn't used for advertising.
 
