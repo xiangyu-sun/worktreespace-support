@@ -4,9 +4,9 @@
 
 **Last updated: December 25, 2026**
 
-Worktree Space is a Mac app built by Xiangyu Sun. **The app collects no data.** It has no account, no ads and no analytics, and it never connects to the internet. What it finds on your Mac stays on your Mac, unless you connect an AI agent to it yourself, which is explained below.
+Worktree Space is a Mac app built by Xiangyu Sun. **The app collects no data.** It has no account, no ads and no analytics, and nothing it finds on your Mac is sent to the developer. The App Store version never connects to the internet. The direct version does so only to look for updates and download them, and to check your license. What it finds on your Mac stays on your Mac, unless you connect an AI agent to it yourself, which is explained below.
 
-There are two versions: one from the App Store, and one that you download after buying it from the developer through Polar (the "direct version"). This policy covers both, and says where they differ.
+There are two versions: one from the App Store, and one that you download from the developer (the "direct version"). Scanning in the direct version is free, and deleting needs a license, which Polar sells for the developer. This policy covers both, and says where they differ.
 
 ---
 
@@ -51,6 +51,7 @@ Before it offers or deletes something, the app checks whether it is in use. It l
 | Cleanup history: name, location, size, date, and whether you or an agent deleted it | To show how much space you got back | No |
 | Learned habits: which projects you used, and when | To suggest what you probably no longer need | No |
 | Connected agents: the agent's name, the folder it works in, and when it last used the app. Removed after it disconnects | To list them in Settings | No |
+| License key, its activation, and when it was last checked. Only in the direct version | To know that you can delete | No, but the app sends the key to Polar, as explained below |
 | Settings | Remembered between launches | No |
 
 Backups you make of your Mac, for example with Time Machine, can include this data.
@@ -71,8 +72,20 @@ Worktree Space gives these answers only to the agent on your Mac. **The agent ma
 
 - No analytics, tracking or advertising
 - No accounts or sign-in in the app
-- No connections to the internet
+- No connections to the internet, except for updates and the license in the direct version
 - No data sent from the app to the developer, and no selling of data
+
+---
+
+## When the direct version connects to the internet
+
+### Updates
+
+The app asks before it looks for updates by itself, and you can turn this off in Settings. When it is on, the app downloads a list of versions from GitHub about once a day, and an update when there is one. GitHub sees your IP address, as with any website, and the versions of the app and of its update tool, Sparkle. Nothing about your files, your projects or your order is sent. [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) covers this.
+
+### License
+
+Without a license key, the app doesn't contact Polar. When you activate a key, the app sends Polar the key and the model of your Mac, such as "Mac16,5", but not your Mac's name. It sends the key again about once a week to check it, and when you deactivate the Mac. Polar sees your IP address, as with any website. The developer can see in Polar when a key was activated, and on which model of Mac. Nothing about your files or projects is sent. Polar's own privacy policy covers this.
 
 ---
 
@@ -82,7 +95,7 @@ Polar sells the direct version for the developer, and takes the payment on its w
 
 Polar shows the developer your order: your email address, your name, your billing address or country, a tax number if you gave one, and what you bought and when. The developer uses this only to give you the app and its updates, to help you, to handle refunds and to keep the records that tax law requires. It isn't used for advertising.
 
-The app itself doesn't know who bought it, and nothing it finds on your Mac is connected to your order. To see, correct or delete what the developer has about your order, write to the address below. Records that the law requires have to be kept for as long as it says.
+The app doesn't know your name or email address, but Polar can connect your license key to your order. Nothing the app finds on your Mac is connected to your order. To see, correct or delete what the developer has about your order, write to the address below. Records that the law requires have to be kept for as long as it says.
 
 ---
 
@@ -106,6 +119,7 @@ If you send an email, the developer receives your address and what you wrote, an
     - in `~/Library/Containers`: `com.uriphium.WorktreeSpace` and `com.uriphium.WorktreeSpace.Widget`
     - in `~/Library/Group Containers`: `46S3S784AR.WorktreeSpace`
     - for the direct version, also the file `com.uriphium.WorktreeSpace.plist` in `~/Library/Preferences`
+- **The activation of your license:** click **Deactivate…** in Settings before you delete the app. You can then use the key on another Mac.
 - **Your order of the direct version:** write to the address below.
 
 ---
@@ -120,6 +134,7 @@ Worktree Space is a tool for software developers. It isn't directed at children,
 
 If this policy changes, the "Last updated" date above will change and the policy will say what changed. The latest version is always at this URL.
 
+- **December 2026:** added updates and license keys in the direct version, which connect to GitHub and Polar.
 - **December 2026:** added folder suggestions in the direct version, and that a connected agent can add a folder.
 - **December 2026:** added the direct version, orders through Polar, the record of connected agents, and reading Git's log for the last-used date.
 
