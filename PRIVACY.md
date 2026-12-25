@@ -2,29 +2,41 @@
 
 # Privacy Policy — Worktree Space
 
-**Last updated: December 24, 2026**
+**Last updated: December 25, 2026**
 
-Worktree Space is a Mac app built by Xiangyu Sun. **It collects no data.** It has no account, no ads and no analytics, and it never connects to the internet. What it finds on your Mac stays on your Mac, unless you connect an AI agent to it yourself, which is explained below.
+Worktree Space is a Mac app built by Xiangyu Sun. **The app collects no data.** It has no account, no ads and no analytics, and it never connects to the internet. What it finds on your Mac stays on your Mac, unless you connect an AI agent to it yourself, which is explained below.
 
-This policy covers the App Store version.
+There are two versions: one from the App Store, and one that you download after buying it from the developer through Polar (the "direct version"). This policy covers both, and says where they differ.
 
 ---
 
 ## What Worktree Space reads
 
-### The folders you choose
+### Files and folders
 
-The app can only read folders that you choose, and you can remove them again in Settings. In those folders it reads:
+You choose the folders with your repositories, and you can remove them again in Settings.
+
+- **The App Store version** can only read folders that you choose.
+- **The direct version** also looks in the places below without asking you to choose them. macOS may still ask you to allow some of this.
+    - Xcode's build data. To find it, the app reads Xcode's setting for the build data folder
+    - the folders of Xcode's simulators, and the list of simulators that Xcode's tools give, with their names
+    - `~/Library/Caches`, for worktrees that other tools keep there
+    - `~/.claude/projects`, where Claude Code keeps its conversations. The app reads only the names and dates of these files, to tell when a worktree was last used. It never opens the conversations
+
+Both versions also ask Git where the other worktrees of your repositories are. The direct version then reads those too, even outside the folders you chose.
+
+In all these places except Claude Code's folder, the app reads:
 
 - the names, sizes and dates of files and folders, to measure them
-- which repository and branch each worktree belongs to, and whether it has uncommitted work. The app runs the copy of Git that came with your Xcode or Command Line Tools for this. Git may read your files to compare them with your last commit
+- which repository and branch each worktree belongs to, and whether it has uncommitted work. The app runs Git from your Xcode or Command Line Tools for this. Git may read your files to compare them with your last commit
+- when a worktree was last used, from the log that Git keeps for it
 - the small file in which Xcode notes which project a build folder belongs to
 
 The app doesn't keep the contents of your files or your source code.
 
 ### Which programs are running
 
-Before it offers or deletes something, the app checks whether it is in use. It looks at the list of running programs, the folder each one works in and the options it was started with. This list is used for the check and never saved.
+Before it offers or deletes something, the app checks whether it is in use. It looks at the list of running programs and the options each was started with. The App Store version also looks at the folder each program works in. The direct version looks at the names and locations of all files that your programs have open, but not at what is in them. These lists are used for the check and never saved.
 
 ---
 
@@ -36,6 +48,7 @@ Before it offers or deletes something, the app checks whether it is in use. It l
 | The last scan: names, locations, sizes, dates, repositories, branches, why an item is locked or needs a look, and your macOS and Xcode versions | To show the results in the app and the widget | No |
 | Cleanup history: name, location, size, date, and whether you or an agent deleted it | To show how much space you got back | No |
 | Learned habits: which projects you used, and when | To suggest what you probably no longer need | No |
+| Connected agents: the agent's name, the folder it works in, and when it last used the app. Removed after it disconnects | To list them in Settings | No |
 | Settings | Remembered between launches | No |
 
 Backups you make of your Mac, for example with Time Machine, can include this data.
@@ -55,15 +68,27 @@ Worktree Space gives these answers only to the agent on your Mac. **The agent ma
 ## What Worktree Space does NOT do
 
 - No analytics, tracking or advertising
-- No accounts or sign-in
+- No accounts or sign-in in the app
 - No connections to the internet
-- No data sent to the developer, and no selling of data
+- No data sent from the app to the developer, and no selling of data
+
+---
+
+## If you buy the direct version
+
+[Polar](https://polar.sh/legal/privacy-policy) sells the direct version for the developer, and takes the payment on its website. Polar and its payment provider handle your payment details under Polar's own privacy policy. The developer never receives your full card number.
+
+Polar shows the developer your order: your email address, your name, your billing address or country, a tax number if you gave one, and what you bought and when. The developer uses this only to give you the app and its updates, to help you, to handle refunds and to keep the records that tax law requires. It isn't used for advertising.
+
+The app itself doesn't know who bought it, and nothing it finds on your Mac is connected to your order. To see, correct or delete what the developer has about your order, write to the address below. Records that the law requires have to be kept for as long as it says.
 
 ---
 
 ## What Apple may share
 
-If you agreed in System Settings to share analytics with app developers, Apple may give the developer crash reports and usage statistics. These don't identify you. [Apple's privacy policy](https://www.apple.com/legal/privacy/) covers them and your App Store download.
+This is about the App Store version. If you agreed in System Settings to share analytics with app developers, Apple may give the developer crash reports and usage statistics. These don't identify you. [Apple's privacy policy](https://www.apple.com/legal/privacy/) covers them and your App Store download.
+
+When you open the direct version, macOS may check with Apple that the app is safe to open. macOS does this for apps from outside the App Store. The app takes no part in it.
 
 ## If you contact support
 
@@ -75,21 +100,25 @@ If you send an email, the developer receives your address and what you wrote, an
 
 - **Learned habits:** open Settings and click **Forget…**
 - **A folder:** open Settings and click the minus button next to it.
-- **Everything:** quit the app and move it to the Trash. macOS can leave an app's data behind. In Finder, choose **Go → Go to Folder…** to open these two places, and delete the folders named here if they exist:
+- **Everything:** quit the app and move it to the Trash. macOS can leave an app's data behind. In Finder, choose **Go → Go to Folder…** to open these places, and delete what is named here if they exist:
     - in `~/Library/Containers`: `com.uriphium.WorktreeSpace` and `com.uriphium.WorktreeSpace.Widget`
     - in `~/Library/Group Containers`: `46S3S784AR.WorktreeSpace`
+    - for the direct version, also the file `com.uriphium.WorktreeSpace.plist` in `~/Library/Preferences`
+- **Your order of the direct version:** write to the address below.
 
 ---
 
 ## Children
 
-Worktree Space is a tool for software developers. It isn't directed at children, and it collects no data from anyone.
+Worktree Space is a tool for software developers. It isn't directed at children, and the app collects no data from anyone.
 
 ---
 
 ## Changes to this policy
 
 If this policy changes, the "Last updated" date above will change and the policy will say what changed. The latest version is always at this URL.
+
+- **December 2026:** added the direct version, orders through Polar, the record of connected agents, and reading Git's log for the last-used date.
 
 ---
 
