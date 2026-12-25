@@ -1,0 +1,16 @@
+PRIVACY.md
+  h_5d6515aa2216ac 7,9,54,75,80-91,98,122,137
+privacy.html
+  h_5d6515aa2216ac 63,74-75,139-143,161,165-170,174,192,202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2b6ba3a028398fe3910681aceee984de464f70c2",
+  "prompts": {},
+  "humans": {
+    "h_5d6515aa2216ac": {
+      "author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
