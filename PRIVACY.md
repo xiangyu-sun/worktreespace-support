@@ -2,7 +2,7 @@
 
 # Privacy Policy — Worktree Space
 
-**Last updated: December 25, 2026**
+**Last updated: December 30, 2026**
 
 Worktree Space is a Mac app built by Xiangyu Sun. **The app collects no data.** It has no account, no ads and no analytics, and nothing it finds on your Mac is sent to the developer. The App Store version never connects to the internet. The direct version does so only to look for updates and download them, and to check your license. What it finds on your Mac stays on your Mac, unless you connect an AI agent to it yourself, which is explained below.
 
@@ -19,8 +19,12 @@ You choose the folders with your repositories, and you can remove them again in 
 - **The App Store version** can only read folders that you choose.
 - **The direct version** also looks in the places below without asking you to choose them. macOS may still ask you to allow some of this.
     - Xcode's build data. To find it, the app reads Xcode's setting for the build data folder
-    - the folders of Xcode's simulators, and the list of simulators that Xcode's tools give, with their names
-    - `~/Library/Caches`, for worktrees that other tools keep there
+    - the folders of Xcode's simulators and playground simulators, and the list of simulators that Xcode's tools give, with their names
+    - the device support files that Xcode copies from your devices
+    - `/private/tmp`, the temporary folder, for Xcode build data that tools leave there
+    - `~/.gradle`, only the caches and the Gradle versions that Gradle downloaded. The app never opens `gradle.properties`
+    - `~/.android/avd`, where Android emulators are kept, with the name of each emulator
+    - `~/Library/Caches`, for worktrees that other tools keep there, and for what SwiftPM and CocoaPods downloaded
     - `~/.claude/projects`, where Claude Code keeps its conversations. The app reads only the names and dates of the files and folders in it, to tell when a worktree was last used and to suggest folders with your repositories. It never opens the conversations
 
 Both versions also ask Git where the other worktrees of your repositories are. The direct version then reads those too, even outside the folders you chose.
@@ -30,7 +34,7 @@ In all these places except Claude Code's folder, the app reads:
 - the names, sizes and dates of files and folders, to measure them
 - which repository and branch each worktree belongs to, and whether it has uncommitted work. The app runs Git from your Xcode or Command Line Tools for this. Git may read your files to compare them with your last commit
 - when a worktree was last used, from the log that Git keeps for it
-- the small file in which Xcode notes which project a build folder belongs to
+- the small file in which Xcode notes which project a build folder belongs to, and the one in which an Android emulator notes its name
 
 While you haven't chosen a folder yet, the direct version suggests some. It works them out from the projects that Xcode built and the folders that Claude Code worked in, and checks whether there is a repository at those locations. It doesn't scan a suggested folder until it is added.
 
@@ -48,8 +52,8 @@ Before it offers or deletes something, the app checks whether it is in use. It l
 |------|-----|------------------------|
 | The folders you chose | To read them again after a restart | No |
 | The last scan: names, locations, sizes, dates, repositories, branches, why an item is locked or needs a look, and your macOS and Xcode versions | To show the results in the app and the widget | No |
-| Cleanup history: name, location, size, date, and whether you or an agent deleted it | To show how much space you got back | No |
-| Learned habits: which projects you used, and when | To suggest what you probably no longer need | No |
+| Cleanup history: name, location, size, date, and whether you, an agent or the app itself deleted it. The app itself does so only in the direct version, when the disk is almost full and you turned that on | To show how much space you got back | No |
+| Learned habits: which worktrees and build data you used, their projects, and when; which suggestions you unticked. For your cleanups in the app, also which of these items you deleted or left, when, how long each had been unused, and whether you ticked or unticked it yourself | To suggest what you probably no longer need | No |
 | Connected agents: the agent's name, the folder it works in, and when it last used the app. Removed after it disconnects | To list them in Settings | No |
 | License key, its activation, and when it was last checked. Only in the direct version | To know that you can delete | No, but the app sends the key to Polar, as explained below |
 | Settings | Remembered between launches | No |
@@ -60,7 +64,7 @@ Backups you make of your Mac, for example with Time Machine, can include this da
 
 ## If you connect an AI agent
 
-You can let Claude Code, or another agent that supports MCP, use Worktree Space. This is off until you run the setup command from Settings yourself.
+You can let Claude Code, or another agent that supports MCP, use Worktree Space. This is off until you set it up yourself, with a command or an entry for the agent's settings that you copy from Settings.
 
 A connected agent can ask for your free disk space, the results of the last scan and the cleanup totals. The results include the names and locations of folders, and the names of repositories and branches. The agent can also ask the app to scan again and to delete items. In the direct version, it can add a folder with repositories too. If no folder has been added when it asks for a scan, it gets the locations of the suggested folders, so that it can ask you which one to use. For these suggestions, the app also looks at the folder that the agent works in.
 
@@ -134,6 +138,8 @@ Worktree Space is a tool for software developers. It isn't directed at children,
 
 If this policy changes, the "Last updated" date above will change and the policy will say what changed. The latest version is always at this URL.
 
+- **December 2026:** added the other places that the direct version looks in: the temporary folder, and what Gradle, Android emulators, SwiftPM, CocoaPods, playgrounds and device support keep. Also added that the direct version can delete old build data by itself, if you turn that on.
+- **December 2026:** the learned habits also include which items you deleted or left in a cleanup. They stay on your Mac.
 - **December 2026:** added updates and license keys in the direct version, which connect to GitHub and Polar.
 - **December 2026:** added folder suggestions in the direct version, and that a connected agent can add a folder.
 - **December 2026:** added the direct version, orders through Polar, the record of connected agents, and reading Git's log for the last-used date.

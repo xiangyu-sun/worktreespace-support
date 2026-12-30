@@ -45,7 +45,7 @@
 <header>
   <a class="doc-app" href="support.html"><img src="assets/icon.png" alt="" width="32" height="32">Worktree Space</a>
   <h1>Privacy Policy — Worktree Space</h1>
-  <p>Last updated: December 25, 2026</p>
+  <p>Last updated: December 30, 2026</p>
   <nav aria-label="Worktree Space">
     <a href="support.html">Support</a>
   </nav>
@@ -81,8 +81,12 @@
 <li><strong>The App Store version</strong> can only read folders that you choose.</li>
 <li><strong>The direct version</strong> also looks in the places below without asking you to choose them. macOS may still ask you to allow some of this.<ul>
 <li>Xcode's build data. To find it, the app reads Xcode's setting for the build data folder</li>
-<li>the folders of Xcode's simulators, and the list of simulators that Xcode's tools give, with their names</li>
-<li><code>~/Library/Caches</code>, for worktrees that other tools keep there</li>
+<li>the folders of Xcode's simulators and playground simulators, and the list of simulators that Xcode's tools give, with their names</li>
+<li>the device support files that Xcode copies from your devices</li>
+<li><code>/private/tmp</code>, the temporary folder, for Xcode build data that tools leave there</li>
+<li><code>~/.gradle</code>, only the caches and the Gradle versions that Gradle downloaded. The app never opens <code>gradle.properties</code></li>
+<li><code>~/.android/avd</code>, where Android emulators are kept, with the name of each emulator</li>
+<li><code>~/Library/Caches</code>, for worktrees that other tools keep there, and for what SwiftPM and CocoaPods downloaded</li>
 <li><code>~/.claude/projects</code>, where Claude Code keeps its conversations. The app reads only the names and dates of the files and folders in it, to tell when a worktree was last used and to suggest folders with your repositories. It never opens the conversations</li>
 </ul>
 </li>
@@ -93,7 +97,7 @@
 <li>the names, sizes and dates of files and folders, to measure them</li>
 <li>which repository and branch each worktree belongs to, and whether it has uncommitted work. The app runs Git from your Xcode or Command Line Tools for this. Git may read your files to compare them with your last commit</li>
 <li>when a worktree was last used, from the log that Git keeps for it</li>
-<li>the small file in which Xcode notes which project a build folder belongs to</li>
+<li>the small file in which Xcode notes which project a build folder belongs to, and the one in which an Android emulator notes its name</li>
 </ul>
 <p>While you haven't chosen a folder yet, the direct version suggests some. It works them out from the projects that Xcode built and the folders that Claude Code worked in, and checks whether there is a repository at those locations. It doesn't scan a suggested folder until it is added.</p>
 <p>The app doesn't keep the contents of your files or your source code.</p>
@@ -121,12 +125,12 @@
 <td>No</td>
 </tr>
 <tr>
-<td>Cleanup history: name, location, size, date, and whether you or an agent deleted it</td>
+<td>Cleanup history: name, location, size, date, and whether you, an agent or the app itself deleted it. The app itself does so only in the direct version, when the disk is almost full and you turned that on</td>
 <td>To show how much space you got back</td>
 <td>No</td>
 </tr>
 <tr>
-<td>Learned habits: which projects you used, and when</td>
+<td>Learned habits: which worktrees and build data you used, their projects, and when; which suggestions you unticked. For your cleanups in the app, also which of these items you deleted or left, when, how long each had been unused, and whether you ticked or unticked it yourself</td>
 <td>To suggest what you probably no longer need</td>
 <td>No</td>
 </tr>
@@ -150,7 +154,7 @@
 <p>Backups you make of your Mac, for example with Time Machine, can include this data.</p>
 <hr />
 <h2 id="if-you-connect-an-ai-agent">If you connect an AI agent</h2>
-<p>You can let Claude Code, or another agent that supports MCP, use Worktree Space. This is off until you run the setup command from Settings yourself.</p>
+<p>You can let Claude Code, or another agent that supports MCP, use Worktree Space. This is off until you set it up yourself, with a command or an entry for the agent's settings that you copy from Settings.</p>
 <p>A connected agent can ask for your free disk space, the results of the last scan and the cleanup totals. The results include the names and locations of folders, and the names of repositories and branches. The agent can also ask the app to scan again and to delete items. In the direct version, it can add a folder with repositories too. If no folder has been added when it asks for a scan, it gets the locations of the suggested folders, so that it can ask you which one to use. For these suggestions, the app also looks at the folder that the agent works in.</p>
 <p>Worktree Space gives these answers only to the agent on your Mac. <strong>The agent may then send them to the company that runs it</strong>, under that company's own privacy policy. For Claude Code, that is <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>. To stop this, remove Worktree Space from the agent's settings.</p>
 <hr />
@@ -199,6 +203,8 @@
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
 <p>If this policy changes, the "Last updated" date above will change and the policy will say what changed. The latest version is always at this URL.</p>
 <ul>
+<li><strong>December 2026:</strong> added the other places that the direct version looks in: the temporary folder, and what Gradle, Android emulators, SwiftPM, CocoaPods, playgrounds and device support keep. Also added that the direct version can delete old build data by itself, if you turn that on.</li>
+<li><strong>December 2026:</strong> the learned habits also include which items you deleted or left in a cleanup. They stay on your Mac.</li>
 <li><strong>December 2026:</strong> added updates and license keys in the direct version, which connect to GitHub and Polar.</li>
 <li><strong>December 2026:</strong> added folder suggestions in the direct version, and that a connected agent can add a folder.</li>
 <li><strong>December 2026:</strong> added the direct version, orders through Polar, the record of connected agents, and reading Git's log for the last-used date.</li>
